@@ -236,6 +236,10 @@ export function Dashboard({ language = 'english' }: DashboardProps) {
   // (a past_due paid plan can also have no plan name resolved yet), which previously caused
   // Home to show a paid plan's name alongside a fabricated "Trial Expires" date.
   const isTrial = userSubscription?.trial?.is_trial === true;
+  const trialEndDate = userSubscription?.trial?.trial_end ? new Date(userSubscription.trial.trial_end) : null;
+  // The backend can keep returning is_trial:true after the trial_end date has
+  // already passed — don't present that stale date as if it's still upcoming.
+  const isTrialExpired = isTrial && trialEndDate !== null && trialEndDate.getTime() < Date.now();
   const subscription: Subscription = userSubscription?.plan?.name?.toLowerCase().includes('premium')
     ? 'premium'
     : userSubscription?.plan?.name?.toLowerCase().includes('basic')
@@ -847,9 +851,14 @@ export function Dashboard({ language = 'english' }: DashboardProps) {
                     <p className="text-lg">
                       {userSubscription?.plan?.name || (isTrial ? 'Free Trial' : 'No active plan')}
                     </p>
-                    {isTrial && (
+                    {isTrial && !isTrialExpired && (
                       <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs">
                         {sub.trial}
+                      </span>
+                    )}
+                    {isTrialExpired && (
+                      <span className="px-2 py-0.5 bg-red-100 text-red-700 rounded-full text-xs">
+                        {sub.trialExpired}
                       </span>
                     )}
                     {isPastDue && (
@@ -868,13 +877,13 @@ export function Dashboard({ language = 'english' }: DashboardProps) {
                   <Calendar className="w-5 h-5 text-gray-400" />
                   <div>
                     <p className="text-xs text-gray-600">
-                      {isPastDue ? 'Payment status' : isTrial ? sub.trialExpires : sub.nextRenewal}
+                      {isPastDue ? 'Payment status' : isTrialExpired ? sub.trialExpired : isTrial ? sub.trialExpires : sub.nextRenewal}
                     </p>
                     <p className="text-sm mt-0.5">
                       {isPastDue
                         ? 'Past due — please update your payment method'
-                        : isTrial && userSubscription?.trial?.trial_end
-                          ? new Date(userSubscription.trial.trial_end).toLocaleDateString(
+                        : isTrial && trialEndDate
+                          ? trialEndDate.toLocaleDateString(
                             "en-US",
                             { year: "numeric", month: "long", day: "numeric" }
                           )
@@ -904,10 +913,10 @@ export function Dashboard({ language = 'english' }: DashboardProps) {
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg"
+                className={`mt-4 p-3 rounded-lg border ${isTrialExpired ? 'bg-red-50 border-red-200' : 'bg-blue-50 border-blue-200'}`}
               >
-                <p className="text-xs text-blue-800">
-                  {sub.trialWarning}
+                <p className={`text-xs ${isTrialExpired ? 'text-red-800' : 'text-blue-800'}`}>
+                  {isTrialExpired ? sub.trialExpiredWarning : sub.trialWarning}
                 </p>
               </motion.div>
             )}
