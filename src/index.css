@@ -2292,9 +2292,23 @@ html {
   }
 }
 
-/* Adjust EasyAppz Chat Widget position to avoid overlapping with bottom navigation */
-#tw-btn-wazobiatax {
+/* Adjust EasyAppz Chat Widget position to avoid overlapping with bottom navigation.
+   This must move the whole positioning wrapper (#tw-btn-wrap-wazobiatax), not just
+   the inner button: offsetting the button alone desyncs it from its decorative ring
+   (which stays put), making the ring render below/around nothing, and leaves the
+   wrapper's full-size invisible hit area sitting over the bottom nav and the Ledger
+   "Add Entry" button, blocking taps on both (DEF-04, DEF-05). */
+#tw-btn-wrap-wazobiatax {
   bottom: 100px !important;
+}
+
+/* The wrapper's hit box (120x120) is larger than the visible button (64x64); keep
+   only the button itself clickable so dead space never blocks the UI underneath. */
+#tw-btn-wrap-wazobiatax {
+  pointer-events: none !important;
+}
+#tw-btn-wrap-wazobiatax #tw-btn-wazobiatax {
+  pointer-events: auto !important;
 }
 
 #tw-win-wazobiatax {
@@ -2302,7 +2316,7 @@ html {
 }
 
 @media (max-width: 420px) {
-  #tw-btn-wazobiatax {
+  #tw-btn-wrap-wazobiatax {
     bottom: 90px !important;
   }
   #tw-win-wazobiatax {
