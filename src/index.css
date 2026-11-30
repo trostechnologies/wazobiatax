@@ -806,6 +806,16 @@
     height: 100vh;
   }
 
+  /* 100vh is measured against the largest possible mobile viewport (toolbar
+     collapsed), not what's actually visible — on first load, with the
+     address bar showing, a flex-column screen sized to h-screen pushes its
+     last element (e.g. a form's submit button) below the real visible area
+     until the user scrolls enough to collapse the toolbar. h-dvh tracks the
+     real, current viewport instead. */
+  .h-dvh {
+    height: 100dvh;
+  }
+
   .max-h-\[80vh\] {
     max-height: 80vh;
   }
@@ -888,6 +898,10 @@
 
   .min-w-0 {
     min-width: calc(var(--spacing) * 0);
+  }
+
+  .min-h-0 {
+    min-height: calc(var(--spacing) * 0);
   }
 
   .flex-1 {
@@ -1284,6 +1298,14 @@
 
   .bg-gray-500 {
     background-color: var(--color-gray-500);
+  }
+
+  .bg-gray-600 {
+    background-color: var(--color-gray-600);
+  }
+
+  .bg-gray-700 {
+    background-color: var(--color-gray-700);
   }
 
   .bg-purple-50 {
@@ -1796,6 +1818,12 @@
   @media (hover: hover) {
     .hover\:bg-emerald-50:hover {
       background-color: var(--color-emerald-50);
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:bg-gray-600:hover {
+      background-color: var(--color-gray-600);
     }
   }
 

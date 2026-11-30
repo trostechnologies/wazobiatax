@@ -1633,7 +1633,7 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
 
                     <button
                       onClick={() => galleryInputRef.current?.click()}
-                      className="w-full py-3 bg-slate-700 hover:bg-slate-600 active:scale-[0.99] text-white rounded-xl shadow-md flex items-center justify-center gap-2 text-sm font-medium transition-all border border-slate-500"
+                      className="w-full py-3 bg-gray-700 hover:bg-gray-600 active:scale-[0.99] text-white rounded-xl shadow-md flex items-center justify-center gap-2 text-sm font-medium transition-all border border-gray-500"
                     >
                       <Upload className="w-4 h-4" />
                       <span>Upload from Gallery / Files</span>
@@ -1648,14 +1648,14 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
 
 
               {scanState === "preview" && capturedPreview && (
-                <div className="flex-1 flex flex-col">
+                <div className="flex-1 min-h-0 flex flex-col">
                   <img
                     src={capturedPreview!}
                     alt="Receipt preview"
-                    className="flex-1 object-contain bg-black"
+                    className="flex-1 min-h-0 object-contain bg-black"
                   />
 
-                  <div className="p-4 space-y-3">
+                  <div className="flex-shrink-0 p-4 space-y-3">
                     {scanError && (
                       <p className="text-sm text-red-600">{scanError}</p>
                     )}
