@@ -13,7 +13,6 @@ export interface EducationVideo {
   duration: string;
   thumbnail: string;
   views: string;
-  completed: boolean;
   youtubeId: string | null;
 }
 
@@ -24,7 +23,6 @@ export const educationVideos: EducationVideo[] = [
     duration: '5:30',
     thumbnail: '📊',
     views: '1.2K',
-    completed: false,
     youtubeId: null,
   },
   {
@@ -33,7 +31,6 @@ export const educationVideos: EducationVideo[] = [
     duration: '8:45',
     thumbnail: '📝',
     views: '850',
-    completed: true,
     youtubeId: null,
   },
   {
@@ -42,7 +39,6 @@ export const educationVideos: EducationVideo[] = [
     duration: '6:20',
     thumbnail: '💡',
     views: '2.1K',
-    completed: false,
     youtubeId: null,
   },
 ];
