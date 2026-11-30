@@ -428,6 +428,17 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
     }
   };
 
+  // Deep-link support: other screens (e.g. File Tax Return's Voice Add /
+  // Scan Receipt buttons) can send the user here with ?add=voice or
+  // ?add=scan to jump straight into that entry mode.
+  useEffect(() => {
+    const mode = new URLSearchParams(window.location.search).get('add');
+    if (mode === 'voice' || mode === 'scan' || mode === 'manual') {
+      handleAddClick(mode);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
 
   // Scan Receipt Handlers
   const fileInputRef = useRef<HTMLInputElement | null>(null);
