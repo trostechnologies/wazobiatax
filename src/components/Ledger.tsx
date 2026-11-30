@@ -1633,7 +1633,7 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
 
                     <button
                       onClick={() => galleryInputRef.current?.click()}
-                      className="w-full py-3 bg-slate-700 hover:bg-slate-600 active:scale-[0.99] text-white rounded-xl shadow-md flex items-center justify-center gap-2 text-sm font-medium transition-all border border-slate-500"
+                      className="w-full py-3 bg-gray-700 hover:bg-gray-600 active:scale-[0.99] text-white rounded-xl shadow-md flex items-center justify-center gap-2 text-sm font-medium transition-all border border-gray-500"
                     >
                       <Upload className="w-4 h-4" />
                       <span>Upload from Gallery / Files</span>
