@@ -806,6 +806,16 @@
     height: 100vh;
   }
 
+  /* 100vh is measured against the largest possible mobile viewport (toolbar
+     collapsed), not what's actually visible — on first load, with the
+     address bar showing, a flex-column screen sized to h-screen pushes its
+     last element (e.g. a form's submit button) below the real visible area
+     until the user scrolls enough to collapse the toolbar. h-dvh tracks the
+     real, current viewport instead. */
+  .h-dvh {
+    height: 100dvh;
+  }
+
   .max-h-\[80vh\] {
     max-height: 80vh;
   }

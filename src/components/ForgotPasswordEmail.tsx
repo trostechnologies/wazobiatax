@@ -47,7 +47,7 @@ export function ForgotPasswordEmail({ onNavigate, language }: ForgotPasswordEmai
   };
 
     return (
-        <div className="h-screen w-full bg-white flex flex-col">
+        <div className="h-dvh w-full bg-white flex flex-col">
             {/* Status Bar */}
             <div className="h-11 bg-emerald-600 flex items-center justify-between px-6 text-white text-sm">
 
