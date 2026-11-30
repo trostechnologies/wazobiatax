@@ -1648,14 +1648,14 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
 
 
               {scanState === "preview" && capturedPreview && (
-                <div className="flex-1 flex flex-col">
+                <div className="flex-1 min-h-0 flex flex-col">
                   <img
                     src={capturedPreview!}
                     alt="Receipt preview"
-                    className="flex-1 object-contain bg-black"
+                    className="flex-1 min-h-0 object-contain bg-black"
                   />
 
-                  <div className="p-4 space-y-3">
+                  <div className="flex-shrink-0 p-4 space-y-3">
                     {scanError && (
                       <p className="text-sm text-red-600">{scanError}</p>
                     )}
