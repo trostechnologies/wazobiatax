@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { ArrowLeft, Bell, AlertCircle, CheckCircle2, Info, Settings, RefreshCw, Loader2 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { type LanguageKey } from '../translations/profile';
 import { getNotifications, type Notification } from '../services/notifications';
@@ -160,6 +160,21 @@ export function Notifications({ language = 'english' }: NotificationsProps) {
 
   useEffect(() => {
     fetchNotifications();
+  }, []);
+
+  // Viewing the notifications list counts as "opening" each notification shown,
+  // even if the user never taps an individual row or "Mark all read" — so the
+  // Home bell badge shouldn't still show them as new once the user leaves this
+  // screen. Mark everything that was loaded as read on the way out.
+  const notificationsRef = useRef(notifications);
+  notificationsRef.current = notifications;
+  useEffect(() => {
+    return () => {
+      const ids = notificationsRef.current.map((n) => n.id);
+      if (ids.length > 0) {
+        markLocallyRead(ids);
+      }
+    };
   }, []);
 
   const handleMarkAllRead = () => {

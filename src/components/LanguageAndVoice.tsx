@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { profileTranslations, type LanguageKey } from '../translations/profile';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
+import { getVoiceModeEnabled, setVoiceModeEnabled } from '../utils/voicePreferences';
 
 interface LanguageAndVoiceProps {
   language?: LanguageKey;
@@ -17,7 +18,12 @@ export function LanguageAndVoice({
   const t = profileTranslations[language].languageVoice;
   const navigate = useNavigate();
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageKey>(language);
-  const [voiceEnabled, setVoiceEnabled] = useState(false);
+  const [voiceEnabled, setVoiceEnabledState] = useState<boolean>(getVoiceModeEnabled);
+
+  const setVoiceEnabled = (enabled: boolean) => {
+    setVoiceEnabledState(enabled);
+    setVoiceModeEnabled(enabled);
+  };
   const [voiceSpeed, setVoiceSpeed] = useState<'slow' | 'normal' | 'fast'>('normal');
 
   const languages = [

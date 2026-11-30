@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { profileTranslations, type LanguageKey } from '../translations/profile';
 import { AIChatbot } from './AIChatbot';
 import { educationVideos, type EducationVideo } from '../config/educationVideos';
+import { getCompletedVideoIds, markVideoCompleted } from '../utils/educationProgress';
 
 interface EducationModuleProps {
   language?: LanguageKey;
@@ -106,7 +107,8 @@ const translations = {
     tips: 'Tips',
 
     learningProgressTitle: 'Your Learning Progress',
-    completedCount: '2/10 completed',
+    completedCount: '{completed}/{total} completed',
+    progressHint: 'Counts videos you’ve opened and played.',
 
     faqTitle: 'Frequently Asked Questions',
 
@@ -224,7 +226,8 @@ const translations = {
     tips: 'Advice',
 
     learningProgressTitle: 'How You Take Dey Learn',
-    completedCount: '2/10 don complete',
+    completedCount: '{completed}/{total} don complete',
+    progressHint: 'E dey count video wey you don open and watch.',
 
     faqTitle: 'Questions Wey Dem Dey Ask Well Well',
 
@@ -339,7 +342,8 @@ const translations = {
     tips: 'Shawarwari',
 
     learningProgressTitle: 'Ci gaban Karatunka',
-    completedCount: '2/10 an kammala',
+    completedCount: '{completed}/{total} an kammala',
+    progressHint: 'Yana ƙidaya bidiyoyin da ka buɗe ka kalla.',
 
     faqTitle: 'Tambayoyin da Aka Fi Yawan Yi',
 
@@ -454,7 +458,8 @@ const translations = {
     tips: 'Àwọn Imọ̀ràn',
 
     learningProgressTitle: 'Ilọsiwaju Ẹkọ Rẹ',
-    completedCount: '2/10 ti pari',
+    completedCount: '{completed}/{total} ti pari',
+    progressHint: 'Ó ka fídíò tí o ti ṣí tí o sì wò.',
 
     faqTitle: 'Awọn Ibeere Ti A Maa N Beere Nigbagbogbo',
 
@@ -569,7 +574,8 @@ const translations = {
     tips: 'Ndụmọdụ',
 
     learningProgressTitle: 'Ọganihu Mmụta Gị',
-    completedCount: '2/10 emechala',
+    completedCount: '{completed}/{total} emechala',
+    progressHint: 'Ọ na-agụ vidiyo ị meghere ma lee.',
 
     faqTitle: 'Ajụjụ A Na-ajụkarị',
 
@@ -596,6 +602,17 @@ export function EducationModule({ language = 'english' }: EducationModuleProps) 
   const [activeTab, setActiveTab] = useState('guides');
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [playingVideo, setPlayingVideo] = useState<EducationVideo | null>(null);
+  const [completedIds, setCompletedIds] = useState<Set<number>>(getCompletedVideoIds);
+
+  const handleOpenVideo = (video: EducationVideo) => {
+    setPlayingVideo(video);
+    // A video only counts as watched once it's actually got real content to
+    // play — opening a "coming soon" placeholder doesn't mark it complete.
+    if (video.youtubeId && !completedIds.has(video.id)) {
+      markVideoCompleted(video.id);
+      setCompletedIds((prev) => new Set(prev).add(video.id));
+    }
+  };
 
   const faqs = [
     {
@@ -739,6 +756,8 @@ export function EducationModule({ language = 'english' }: EducationModuleProps) 
   ];
 
   const videos = educationVideos;
+  const completedVideoCount = videos.filter((v) => completedIds.has(v.id)).length;
+  const progressPercent = videos.length > 0 ? (completedVideoCount / videos.length) * 100 : 0;
 
   const tips = [
     {
@@ -823,16 +842,21 @@ export function EducationModule({ language = 'english' }: EducationModuleProps) 
       <div className="px-6 py-4 bg-blue-50 border-b border-blue-200">
         <div className="flex items-center justify-between mb-2">
           <p className="text-sm text-blue-900">{translations[language].learningProgressTitle}</p>
-          <p className="text-sm text-blue-600">{translations[language].completedCount}</p>
+          <p className="text-sm text-blue-600">
+            {translations[language].completedCount
+              .replace('{completed}', String(completedVideoCount))
+              .replace('{total}', String(videos.length))}
+          </p>
         </div>
         <div className="w-full h-2 bg-blue-200 rounded-full overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
-            animate={{ width: '20%' }}
+            animate={{ width: `${progressPercent}%` }}
             transition={{ duration: 1, ease: "easeOut" }}
             className="h-full bg-blue-600 rounded-full"
           />
         </div>
+        <p className="text-xs text-blue-500 mt-1">{translations[language].progressHint}</p>
       </div>
 
       {/* Content */}
@@ -891,18 +915,18 @@ export function EducationModule({ language = 'english' }: EducationModuleProps) 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
-                onClick={() => setPlayingVideo(video)}
+                onClick={() => handleOpenVideo(video)}
                 className="bg-white rounded-xl p-4 border border-gray-200 hover:shadow-md transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-20 h-20 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center text-3xl flex-shrink-0 relative">
                     {video.thumbnail}
-                    {!video.completed && (
+                    {!completedIds.has(video.id) && (
                       <div className="absolute inset-0 bg-black/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                         <Play className="w-8 h-8 text-white" />
                       </div>
                     )}
-                    {video.completed && (
+                    {completedIds.has(video.id) && (
                       <div className="absolute top-1 right-1">
                         <CheckCircle2 className="w-5 h-5 text-white bg-emerald-600 rounded-full" />
                       </div>
@@ -915,7 +939,7 @@ export function EducationModule({ language = 'english' }: EducationModuleProps) 
                       <span>•</span>
                       <span>{video.views} {translations[language].viewsLabel}</span>
                     </div>
-                    {video.completed && (
+                    {completedIds.has(video.id) && (
                       <span className="inline-block mt-1 px-2 py-0.5 bg-emerald-50 text-emerald-600 rounded text-xs">
                         ✓ {translations[language].completedLabel}
                       </span>

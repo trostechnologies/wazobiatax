@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useNavigate } from 'react-router-dom';
 import { profileTranslations, type LanguageKey } from '../translations/profile';
 import { getLedgerRecords } from '../services/ledger';
+import { getVoiceModeEnabled } from '../utils/voicePreferences';
 import { ToastContainer, toast } from 'react-toastify';
 
 interface FilePolicyProps {
@@ -451,13 +452,29 @@ export function FileReturns({ language = 'english' }: FilePolicyProps) {
               <p className="text-sm text-red-600">{formError}</p>
             )}
 
-            {/* Voice/OCR FABs */}
+            {/* Voice/OCR FABs — jump to Ledger's Add Entry flow in that mode so a
+                missed income/expense can be logged without losing this filing;
+                the totals above re-fetch from the ledger next time this page loads. */}
             <div className="flex gap-3">
-              <button className="flex-1 py-3 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center gap-2 hover:bg-blue-100 transition-all">
+              <button
+                onClick={() => {
+                  if (!getVoiceModeEnabled()) {
+                    toast.info('Turn on Voice Mode in Settings → Language & Voice to use voice entry.');
+                    return;
+                  }
+                  navigate('/ledger?add=voice');
+                }}
+                className={`flex-1 py-3 rounded-xl flex items-center justify-center gap-2 transition-all ${
+                  getVoiceModeEnabled() ? 'bg-blue-50 text-blue-600 hover:bg-blue-100' : 'bg-gray-100 text-gray-400 opacity-60 grayscale'
+                }`}
+              >
                 <Mic className="w-5 h-5" />
                 {translations[language].voiceAdd}
               </button>
-              <button className="flex-1 py-3 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center gap-2 hover:bg-purple-100 transition-all">
+              <button
+                onClick={() => navigate('/ledger?add=scan')}
+                className="flex-1 py-3 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center gap-2 hover:bg-purple-100 transition-all"
+              >
                 <Camera className="w-5 h-5" />
                 {translations[language].scanReceipt}
               </button>

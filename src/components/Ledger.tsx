@@ -27,6 +27,7 @@ import { addLedgerEntry, deleteLedgerEntry, getLedgerRecords, updateLedgerEntry 
 import { getTaxCalculation, type TaxCalculationResponse } from "@/services/tax";
 import { downloadCsv } from "@/utils/download";
 import { extractReceiptDetails, MAX_RECEIPT_IMAGE_BYTES } from "@/utils/receiptOcr";
+import { getVoiceModeEnabled } from "@/utils/voicePreferences";
 import { ToastContainer, toast } from 'react-toastify';
 import { profileTranslations, type LanguageKey } from "../translations/profile";
 import { useCameraPermissions } from "@/hooks/useCameraPermissions";
@@ -411,6 +412,10 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
   const { permissionState, requestPermission } = useCameraPermissions();
 
   const handleAddClick = (mode: string) => {
+    if (mode === 'voice' && !getVoiceModeEnabled()) {
+      toast.info('Turn on Voice Mode in Settings → Language & Voice to use voice entry.');
+      return;
+    }
     if (!selectedLedger) {
       // only reset form if NOT editing
       setAmount("");
@@ -427,6 +432,17 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
       requestPermission();
     }
   };
+
+  // Deep-link support: other screens (e.g. File Tax Return's Voice Add /
+  // Scan Receipt buttons) can send the user here with ?add=voice or
+  // ?add=scan to jump straight into that entry mode.
+  useEffect(() => {
+    const mode = new URLSearchParams(window.location.search).get('add');
+    if (mode === 'voice' || mode === 'scan' || mode === 'manual') {
+      handleAddClick(mode);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
 
   // Scan Receipt Handlers
@@ -1301,7 +1317,9 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
 
                 <button
                   onClick={() => handleAddClick("voice")}
-                  className="w-full p-4 bg-blue-50 hover:bg-blue-100 rounded-xl flex items-center gap-4 transition-all text-left"
+                  className={`w-full p-4 rounded-xl flex items-center gap-4 transition-all text-left ${
+                    getVoiceModeEnabled() ? 'bg-blue-50 hover:bg-blue-100' : 'bg-gray-50 opacity-60 grayscale'
+                  }`}
                 >
                   <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
                     <Mic className="w-6 h-6 text-blue-600" />
@@ -1311,7 +1329,7 @@ export function Ledger({ onNavigate, language = "english" }: LedgerProps) {
                       {translations[language].voiceEntry}
                     </p>
                     <p className="text-xs text-gray-600">
-                      {translations[language].speakToAdd}
+                      {getVoiceModeEnabled() ? translations[language].speakToAdd : 'Turn on Voice Mode in Settings to use this'}
                     </p>
                   </div>
                 </button>
