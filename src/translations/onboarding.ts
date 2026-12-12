@@ -8,8 +8,6 @@ export const onboardingTranslations = {
     authPath: {
       title: 'Get Started',
       subtitle: "Choose how you'd like to continue",
-      google: 'Continue with Google',
-      googleDesc: 'Quick and secure sign-in',
       register: 'Create New Account',
       registerDesc: 'Register with email',
       login: 'Login',
@@ -52,17 +50,6 @@ export const onboardingTranslations = {
       terms: 'By creating an account, you agree to our Terms of Service and Privacy Policy',
       submit: 'Create Account',
       submitting: 'Creating account...'
-    },
-    googleAuth: {
-      title: 'Continue with Google',
-      subtitle: 'Authorize WazobiaTax to access your account',
-      willReceive: 'WazobiaTax will receive:',
-      permission1: 'Your name and profile picture',
-      permission2: 'Your email address',
-      permission3: 'Basic account information',
-      security: 'Your data is encrypted and secure. We never share your information.',
-      submit: 'Authorize with Google',
-      submitting: 'Authorizing...'
     },
     emailVerify: {
       title: 'Verify Your Email 📧',
@@ -146,8 +133,6 @@ export const onboardingTranslations = {
     authPath: {
       title: 'Make We Start',
       subtitle: 'Choose how you wan take continue',
-      google: 'Use Google',
-      googleDesc: 'Quick and safe way to enter',
       register: 'Open New Account',
       registerDesc: 'Register with email',
       login: 'Login',
@@ -190,17 +175,6 @@ export const onboardingTranslations = {
       terms: 'If you create account, e mean say you don agree to our Terms of Service and Privacy Policy',
       submit: 'Create Account',
       submitting: 'We dey create account...'
-    },
-    googleAuth: {
-      title: 'Use Google',
-      subtitle: 'Allow WazobiaTax to access your account',
-      willReceive: 'WazobiaTax go collect:',
-      permission1: 'Your name and picture',
-      permission2: 'Your email address',
-      permission3: 'Your basic account information',
-      security: 'Your data dey safe. We no dey share your information.',
-      submit: 'Allow with Google',
-      submitting: 'We dey authorize...'
     },
     emailVerify: {
       title: 'Confirm Your Email 📧',
@@ -284,8 +258,6 @@ export const onboardingTranslations = {
     authPath: {
       title: 'Mun Fara',
       subtitle: 'Zaɓi yadda kake son ci gaba',
-      google: 'Ci gaba da Google',
-      googleDesc: 'Hanya mai sauri da aminci',
       register: 'Buɗe Sabon Asusu',
       registerDesc: 'Yi rajista da imel',
       login: 'Shiga',
@@ -328,17 +300,6 @@ export const onboardingTranslations = {
       terms: 'Ta wurin ƙirƙirar asusu, kun yarda da Sharuɗɗan Sabis da Manufar Sirri',
       submit: 'Buɗe Asusu',
       submitting: 'Ana ƙirƙirar asusu...'
-    },
-    googleAuth: {
-      title: 'Ci gaba da Google',
-      subtitle: 'Ba da izini ga WazobiaTax don samun damar asusun ku',
-      willReceive: 'WazobiaTax zai karɓi:',
-      permission1: 'Sunan ku da hoton ku',
-      permission2: 'Adireshin imel ɗinku',
-      permission3: 'Asali bayanan asusu',
-      security: 'Bayanan ku suna tsare. Ba ma raba bayanin ku.',
-      submit: 'Ba da izini da Google',
-      submitting: 'Ana ba da izini...'
     },
     emailVerify: {
       title: 'Tabbatar da Imel ɗinku 📧',
@@ -422,8 +383,6 @@ export const onboardingTranslations = {
     authPath: {
       title: 'Jẹ́ Ká Bẹ̀rẹ̀',
       subtitle: 'Yan bí o ṣe fẹ́ tẹ̀síwájú',
-      google: 'Tẹ̀síwájú pẹ̀lú Google',
-      googleDesc: 'Ọ̀nà tí ó yára tí ó sì ní ààbò',
       register: 'Ṣí Àkọọ́lẹ̀ Títun',
       registerDesc: 'Forúkọ sílẹ̀ pẹ̀lú ímeèlì',
       login: 'Wọlé',
@@ -466,17 +425,6 @@ export const onboardingTranslations = {
       terms: 'Nípa ṣíṣẹ̀dá àkọọ́lẹ̀, o ti gba Àwọn Òfin Iṣẹ́ àti Ìlànà Àṣírí wa',
       submit: 'Ṣẹ̀dá Àkọọ́lẹ̀',
       submitting: 'Ń ṣẹ̀dá àkọọ́lẹ̀...'
-    },
-    googleAuth: {
-      title: 'Tẹ̀síwájú pẹ̀lú Google',
-      subtitle: 'Fún WazobiaTax ní àṣẹ láti wọlé sí àkọọ́lẹ̀ rẹ',
-      willReceive: 'WazobiaTax yóò gbà:',
-      permission1: 'Orúkọ àti àwòrán rẹ',
-      permission2: 'Àdírẹ́ẹ̀sì ímeèlì rẹ',
-      permission3: 'Àlàyé àkọọ́lẹ̀ ìpìlẹ̀',
-      security: 'A ti pa dátà rẹ mọ́. A kò pín àlàyé rẹ.',
-      submit: 'Fún ni Àṣẹ pẹ̀lú Google',
-      submitting: 'Ń fún ni àṣẹ...'
     },
     emailVerify: {
       title: 'Jẹ́rìí Ímeèlì Rẹ 📧',
@@ -560,8 +508,6 @@ export const onboardingTranslations = {
     authPath: {
       title: 'Ka Malite',
       subtitle: 'Họrọ otú ị chọrọ iji gaa n\'ihu',
-      google: 'Jiri Google gaa n\'ihu',
-      googleDesc: 'Ụzọ dị ngwa na nchekwa',
       register: 'Mepee Akaụntụ Ọhụrụ',
       registerDesc: 'Debanye aha na email',
       login: 'Banye',
@@ -604,17 +550,6 @@ export const onboardingTranslations = {
       terms: 'Site n\'ịmepụta akaụntụ, ị kwadoro Usoro Ọrụ na Iwu Nzuzo anyị',
       submit: 'Mepee Akaụntụ',
       submitting: 'Na-emepụta akaụntụ...'
-    },
-    googleAuth: {
-      title: 'Jiri Google gaa n\'ihu',
-      subtitle: 'Nye WazobiaTax ikike ịbanye na akaụntụ gị',
-      willReceive: 'WazobiaTax ga-anata:',
-      permission1: 'Aha na foto gị',
-      permission2: 'Adreesị email gị',
-      permission3: 'Ozi akaụntụ bụ isi',
-      security: 'Edebere data gị. Anyị anaghị ekerịta ozi gị.',
-      submit: 'Nye Ikike na Google',
-      submitting: 'Na-enye ikike...'
     },
     emailVerify: {
       title: 'Kwado Email Gị 📧',
