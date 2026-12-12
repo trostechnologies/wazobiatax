@@ -22,7 +22,6 @@ import { useState, useEffect } from 'react';
 import { onboardingTranslations, type LanguageKey } from '../translations/onboarding';
 import { ToastContainer, toast } from 'react-toastify';
 import Logo from '@/assets/wazobiatax-logo.png'
-import GoogleLogo from '@/assets/google-logo.webp'
 import { getPlans, subscribeUser, type Plan } from '../services/subscriptions';
 
 // temporary declaration for Paystack
@@ -139,8 +138,6 @@ export function OnboardingWizard({ onComplete, onNavigate, initialStep }: Onboar
       setCurrentStep('login');
     } else if (type === 'register') {
       setCurrentStep('register');
-    } else if (type === 'google') {
-      setCurrentStep('googleAuth');
     }
   };
 
@@ -258,17 +255,6 @@ export function OnboardingWizard({ onComplete, onNavigate, initialStep }: Onboar
     } finally {
       setIsProcessing(false);
     }
-  };
-
-  const handleGoogleAuth = () => {
-    setIsProcessing(true);
-    setTimeout(() => {
-      // Mock social auth token for development
-      localStorage.setItem('accessToken', 'mock-google-token-' + Date.now());
-      localStorage.setItem('userEmail', formData.email || 'google-user@example.com');
-      setIsProcessing(false);
-      setCurrentStep('subscription');
-    }, 2000);
   };
 
   const handleVerifyEmail = async () => {
@@ -424,7 +410,7 @@ export function OnboardingWizard({ onComplete, onNavigate, initialStep }: Onboar
         {currentStep !== 'language' && currentStep !== 'authPath' && (
           <button
             onClick={() => {
-              if (currentStep === 'login' || currentStep === 'register' || currentStep === 'googleAuth') {
+              if (currentStep === 'login' || currentStep === 'register') {
                 setCurrentStep('authPath');
               } else if (currentStep === 'emailVerify') {
                 setCurrentStep('register');
@@ -553,25 +539,6 @@ export function OnboardingWizard({ onComplete, onNavigate, initialStep }: Onboar
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 }}
-                  onClick={() => handleAuthPathSelect('google')}
-                  className="w-full p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-blue-300 hover:shadow-lg transition-all"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white rounded-lg border border-gray-200 flex items-center justify-center">
-                      <img src={GoogleLogo} alt="google_logo" className='h-10' />
-                    </div>
-                    <div className="flex-1 text-left">
-                      <p className="text-lg mb-1">{t.authPath.google}</p>
-                      <p className="text-sm text-gray-600">{t.authPath.googleDesc}</p>
-                    </div>
-                    <div className="text-2xl text-gray-400">›</div>
-                  </div>
-                </motion.button>
-
-                <motion.button
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
                   onClick={() => handleAuthPathSelect('register')}
                   className="w-full p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50 hover:border-emerald-300 hover:shadow-lg transition-all"
                 >
@@ -590,7 +557,7 @@ export function OnboardingWizard({ onComplete, onNavigate, initialStep }: Onboar
                 <motion.button
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
+                  transition={{ delay: 0.2 }}
                   onClick={() => handleAuthPathSelect('login')}
                   className="w-full p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-gray-300 hover:shadow-lg transition-all"
                 >
@@ -848,71 +815,6 @@ export function OnboardingWizard({ onComplete, onNavigate, initialStep }: Onboar
                   </>
                 ) : (
                   t.register.submit
-                )}
-              </button>
-            </motion.div>
-          )}
-
-          {/* Step 3c: Google OAuth */}
-          {currentStep === 'googleAuth' && (
-            <motion.div
-              key="googleAuth"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.3 }}
-              className="p-6 space-y-6"
-            >
-              <div className="text-center py-8">
-                <div className="w-20 h-20 bg-white border-2 border-gray-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <img src={GoogleLogo} alt="google_logo" className='h-14' />
-                </div>
-                <h2 className="text-2xl mb-2">{t.googleAuth.title}</h2>
-                <p className="text-gray-600">{t.googleAuth.subtitle}</p>
-              </div>
-
-              <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                <h3 className="text-sm mb-4">{t.googleAuth.willReceive}</h3>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-emerald-600" />
-                    <span className="text-sm text-gray-700">{t.googleAuth.permission1}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-emerald-600" />
-                    <span className="text-sm text-gray-700">{t.googleAuth.permission2}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Check className="w-5 h-5 text-emerald-600" />
-                    <span className="text-sm text-gray-700">{t.googleAuth.permission3}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                <p className="text-xs text-blue-900">
-                  🔒 {t.googleAuth.security}
-                </p>
-              </div>
-
-              <button
-                onClick={handleGoogleAuth}
-                disabled={isProcessing}
-                className={`w-full py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 ${!isProcessing
-                  ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg'
-                  : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  }`}
-              >
-                {isProcessing ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    {t.googleAuth.submitting}
-                  </>
-                ) : (
-                  <>
-                    <img src={GoogleLogo} alt="google_logo" className='h-6 rounded-full' />
-                    {t.googleAuth.submit}
-                  </>
                 )}
               </button>
             </motion.div>
